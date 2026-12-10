@@ -97,3 +97,19 @@ lapply(file_ids, gdcdata)', file_ids)
     if (is.null(s)) return(NULL)
     .filter_data(input)[s, ]
 }
+
+.biocVersion <- function() {
+    if (!requireNamespace("BiocManager", quietly = TRUE))
+        return("unknown")
+    tryCatch(
+        as.character(suppressMessages(BiocManager::version())),
+        error = function(e) "unknown"
+    )
+}
+
+.pkgDate <- function() {
+    pkgdate <- suppressWarnings(utils::packageDate("imageTCGA"))
+    if (is.na(pkgdate))
+        return("unknown")
+    format(pkgdate, "%B %d, %Y")
+}

@@ -123,9 +123,11 @@
                             diagnostic image with GenomicsDataCommon
                             Bioconductor package.",
                             tags$br(),
-                            tags$strong("Package Version: "), "0.99",
+                            tags$strong("Package Version: "),
+                            as.character(utils::packageVersion("imageTCGA")),
                             tags$br(),
-                            tags$strong("Bioconductor Version: "), "3.21",
+                            tags$strong("Bioconductor Version: "),
+                            .biocVersion(),
                             tags$br(), tags$strong("Source: "),
                             tags$a(href =
                                 "https://github.com/billila/imageTCGA/",
@@ -133,7 +135,7 @@
                                 target = "_blank"
                             ),
                             tags$br(),tags$strong("Last Updated: "),
-                            format(Sys.Date(), "%B %d, %Y"),tags$br(),
+                            .pkgDate(),tags$br(),
                             tags$br(),"For bugs and suggestion please visit:",
                             tags$br(), tags$a(href =
                                 "https://github.com/billila/imageTCGA/issues",
